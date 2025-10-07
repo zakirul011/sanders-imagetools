@@ -1,3 +1,8 @@
+## worked on Configurator page
+## Impemented with javascript, scss
+
+
+
 Please run the code for download porject assets files:-
 
 npm install
