@@ -1,0 +1,40 @@
+// megamenu-css start
+
+.megamenu{
+    position: absolute;
+    left: 0px;
+    top: 110%;
+    background-color: $white;
+    z-index: 11111;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: $transition-base;
+    border-bottom: 1px solid rgba($color: #000000, $alpha: 0.1);
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    background: #fff;
+    &::after {
+        content: '';
+        background: #000;
+        height: 100vh;
+        width: 100vw;
+        position: absolute;
+        top: 100%;
+        z-index: -1;
+        opacity: .4;
+        pointer-events: none;
+    }
+    &-links{
+        & li{
+            margin: 0px !important;
+            & a{
+                padding: 5px 0px !important;
+                &:hover{
+                    color: $primary;
+                    background: transparent !important;
+                }
+            }
+        }
+    }
+}

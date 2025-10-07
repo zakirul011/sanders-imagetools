@@ -1,0 +1,375 @@
+// header-css-start
+
+.header{
+    background: $white;
+    z-index: 11111 ;
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    &-holder{
+        height: 200px;
+    }
+    &-top{
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 999;
+        &-holder{
+            height: 44px;
+        }
+        &.active{
+            & .search-box{
+                opacity: 1;
+                visibility: visible;
+                transition: .3s;
+            }
+            & .header-top-links a{
+                &.hidden-items{
+                    opacity: 1;
+                    visibility: visible;
+                    display: block;        
+                }
+                & .txt{
+                    display: none;
+                }
+            } 
+        }
+        &-links{
+            & a{
+                color: $white;
+                display: inline-flex;
+                align-items: center;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 500;
+                &.hidden-items{
+                    opacity: 0;
+                    visibility: hidden;
+                    display: none;
+                }
+                
+            }
+            & span{
+                flex: 0 0 auto;
+                width: 24px;
+                margin-right: 8px;
+                
+                & img{
+                    max-width: 24px;
+                    max-height: 24px;
+                }
+            }
+            & .sep-left{
+                position: relative;
+                &::after{
+                    position: absolute;
+                    left: 0px;
+                    top: 0px;
+                    width: 1px;
+                    height: 100%;
+                    content: "";
+                    background: #fff;
+                }
+            }
+            & .search{
+                &-box{
+                    width: 400px;
+                    position: relative;
+                    opacity: 0;
+                    visibility: hidden;
+                    transition: .3s;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                    & input{
+                        width: 100%;
+                        height: 28px;
+                        color: #fff;
+                        font-size: 16px;
+                        border: none;
+                        border-bottom: 1px solid #fff;
+                        background-color: transparent;
+                        padding-left: 35px;
+                        transition: .3s;
+                        &::placeholder{
+                            color: #fff;
+                            opacity: 1;
+                        }
+                        &:focus{
+                            outline: none;
+                        }
+                    }
+                    
+                    & .clean-input{
+                        background-color: transparent;
+                        border: none;
+                        position: absolute;
+                        right: 0px;
+                        opacity: 1;
+                        visibility: visible;
+                        transition: .5s;
+                        & img{
+                            max-width: 20px;
+                        }
+                    }
+                }
+                &-btn{
+                    position: absolute;
+                    left: 0px;
+                    top: 0px;
+                    & img{
+                        max-width: 24px;
+                    }
+                }
+            }
+        }
+        & .dropdown-menu{
+            min-width: 220px;
+            display: block;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-9px, 13px);
+            transition: .3s;
+            position: absolute;
+            left: 0px;
+            top: 100%;
+            &.dropdown-lang{
+                min-width: auto;
+
+            }
+            &.show{
+                transform: translate(-9px, 46px) !important;
+                opacity: 1;
+                visibility: visible;
+            }
+            & li {
+                & a{
+                    font-weight: normal;
+                    padding: 7px 10px;
+                    color: #222121;
+                    & .icon{
+                        flex: 0 0 auto;
+                        width: 20px;
+                        margin-right: 5px;
+                        & img{
+                            max-width: 20px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &-nav{
+        & ul{
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            & > li{
+                @include media-breakpoint-up(xxl){
+                    margin: 0px 3px;
+                }
+                &:hover{
+                    & > a{
+                        background-color: #f9f9f9;
+                    }
+                    & .megamenu {
+                        opacity: 1;
+                        top: 100%;
+                        visibility: visible;
+                    }
+                }
+                & > a{
+                    font-size: 14px;
+                    color: $gray-900;
+                    display: block;
+                    line-height: 21px;
+                    text-decoration: none;
+                    position: relative;
+                    padding: 11px 10px 11px 10px;
+                    transition: $transition-base;
+
+                    @include media-breakpoint-up(lg){
+                        font-size: 12px;
+                        padding: 10px 5px;
+                    }
+                    @include media-breakpoint-up(xl){
+                        font-size: 14px;
+                        padding: 11px 10px 11px 10px;
+                    }
+                    
+                    &.has-dropdown{
+
+                        @include media-breakpoint-up(lg){
+                            padding: 10px 5px;
+                            padding-right: 38px;
+                        }
+                        @include media-breakpoint-up(xl){
+                            padding: 11px 42px 11px 10px;
+                        }
+
+                        padding: 11px 42px 11px 10px;
+
+                        &::after{
+                            position: absolute;
+                            right: 10px;
+                            top: 10px;
+                            width: 24px;
+                            height: 24px;
+                            content: "";
+                            background-repeat: no-repeat;
+                            background-position: center;
+
+                            background-image: url('./images/icons/arrow-down.svg');
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &-logo{
+        & a {
+            & img{
+                max-width: 240px;
+            }
+        }
+    }
+    &-links{
+        & a{
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            color: $gray-900;
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 10px;
+            line-height: 1;
+            transition: $transition-base;
+            &:hover{
+                background: #f9f9f9;
+            }
+            & span{
+                flex: 0 0 auto;
+                width: 24px;
+                margin-right: 8px;
+                & img{
+                    max-width: 24px;
+                    max-height: 24px;
+                }
+            }
+        }
+        & .dropdown-menu{
+            min-width: 220px;
+            display: block;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(2px, 13px);
+            transition: .3s;
+            position: absolute;
+            left: 0px;
+            top: 100%;
+            &.show{
+                transform: translate(2px, 46px) !important;
+                opacity: 1;
+                visibility: visible;
+            }
+            & li {
+                & a{
+                    font-weight: normal;
+                    padding: 7px 10px;
+                    & .icon{
+                        flex: 0 0 auto;
+                        width: 20px;
+                        margin-right: 5px;
+                        & img{
+                            max-width: 20px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &-search{
+        
+        @include media-breakpoint-up(md){
+            max-width: 250px;
+        }
+        @include media-breakpoint-up(lg){
+            max-width: 270px;
+        }
+        @include media-breakpoint-up(xl){
+            max-width: 370px;
+        }
+        @include media-breakpoint-up(xxl){
+            max-width: 470px ;
+        }
+    }
+    &-main{
+        & .dropdown{
+            &-menu{
+                min-width: 220px;
+                transform: translate3d(1px, 16.5px, 0px) !important;
+                @include media-breakpoint-down(md){
+                    transform: translate3d(-9px, 36.5px, 0px) !important;
+                }
+                & li {
+                    & a{
+                        font-weight: normal;
+                        padding: 7px 10px;
+                        color: $dropdown-color;
+                        text-decoration: none;
+                        & .icon{
+                            flex: 0 0 auto;
+                            width: 20px;
+                            margin-right: 5px;
+                            & img{
+                                max-width: 20px;
+                            }
+                        }
+                    }
+                }
+            }
+            &-user{
+                &-mobile{
+
+                    & a{
+                        & img{
+                            max-width: 24px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    &.is-sticky{
+        position: fixed;        
+    }
+
+}
+
+
+.triangle {
+    width: 0;
+    height: 0;
+    position: relative;
+    border-bottom: solid 7px transparent;
+    border-top: solid 8px var(--bs-border-color-translucent);
+    border-left: solid 8px transparent;
+    border-right: solid 8px transparent;
+    transform: rotate(180deg);
+    position: absolute;
+    left: 12px;
+    bottom: 100%;
+  &::before{
+    content: "";
+    width: 0;
+    height: 0;
+    position: absolute;
+    border-bottom: solid 6px transparent;
+    border-top: solid 6px white;
+    border-left: solid 6px transparent;
+    border-right: solid 6px transparent;
+    top: -8px;
+    left: -6px;
+  }
+}
